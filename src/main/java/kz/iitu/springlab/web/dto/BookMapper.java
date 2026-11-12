@@ -1,0 +1,38 @@
+
+package kz.iitu.springlab.web.dto;
+
+import kz.iitu.springlab.catalog.Book;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+public class BookMapper {
+
+    public Book toDomain(BookRequest request) {
+        return new Book(
+                request.title(),
+                request.genre(),
+                request.year()
+        );
+    }
+
+    public BookResponse toResponse(Book book) {
+        return new BookResponse(
+                book.getId(),
+                book.getTitle(),
+                book.getAuthor() != null
+                        ? book.getAuthor().getName()
+                        : null,
+                book.getYear(),
+                book.getGenre(),
+                book.getCreatedAt()
+        );
+    }
+
+    public List<BookResponse> toResponseList(List<Book> books) {
+        return books.stream()
+                .map(this::toResponse)
+                .toList();
+    }
+}
