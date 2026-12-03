@@ -1,0 +1,6 @@
+
+ALTER TABLE app_user
+    ADD COLUMN failed_attempts INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE app_user
+    ADD COLUMN account_locked BOOLEAN NOT NULL DEFAULT FALSE;

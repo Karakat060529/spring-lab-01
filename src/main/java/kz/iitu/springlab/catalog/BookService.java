@@ -24,7 +24,10 @@ public class BookService {
 
     // GET - Get all books
     public List<Book> findAll(String author) {
-        return repository.findAll();
+        if (author != null && !author.isBlank()) {
+            return repository.findByAuthorNameIgnoreCase(author);
+        }
+        return repository.findAllWithAuthors();
     }
 
     // GET - Find book by ID
